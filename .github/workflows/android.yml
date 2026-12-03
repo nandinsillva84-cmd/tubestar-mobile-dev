@@ -22,7 +22,7 @@ jobs:
       - name: Build APK
         working-directory: tubestar-mobile
         run: gradle :app:assembleDebug --no-daemon --stacktrace
-      - name: Verify APK signature and manifest
+      - name: Verify APK
         run: |
           APK=tubestar-mobile/app/build/outputs/apk/debug/app-debug.apk
           test -s "$APK"
@@ -36,3 +36,5 @@ jobs:
           path: tubestar-mobile/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 7
+      - name: Encode built test APK
+        run: base64 -w 240 tubestar-mobile/app/build/outputs/apk/debug/app-debug.apk | sed 's/^/APKDATA:/'
